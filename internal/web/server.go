@@ -127,6 +127,11 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/portfolio/merge", s.handlePortfolioMerge)
 	mux.HandleFunc("/portfolio/unmerge", s.handlePortfolioUnmerge)
 	mux.HandleFunc("/static/app.css", s.handleStaticCSS)
+	mux.HandleFunc("/manifest.webmanifest", s.handleManifest)
+	mux.HandleFunc("/sw.js", s.handleServiceWorker)
+	mux.HandleFunc("/static/icon-192.png", pngHandler(icon192))
+	mux.HandleFunc("/static/icon-512.png", pngHandler(icon512))
+	mux.HandleFunc("/static/apple-touch-icon.png", pngHandler(iconApple))
 	return mux
 }
 
@@ -166,7 +171,7 @@ func pageShell(title, active, body string) string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>` + title + `</title>
 <link rel="stylesheet" href="/static/app.css?v=` + cssVersion + `">
-<script>
+` + pwaHead + `<script>
 // Shared Chart.js theming, pulled from the CSS custom properties so the
 // charts follow the light/dark palette. Defined here; the dashboard and
 // portfolio pages call themeCharts() once Chart.js itself has loaded.
